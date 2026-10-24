@@ -65,7 +65,9 @@ public class ConfiguracionSeguridad {
     @Bean
     CorsConfigurationSource fuentesCors(@Value("${mipaguito.cors.origenes}") String origenes) {
         CorsConfiguration config = new CorsConfiguration();
-        var origenesList = List.of(origenes.split(","));
+        var origenesList = List.of(origenes.split(",")).stream()
+                .map(String::trim)
+                .toList();
         config.setAllowedOrigins(origenesList);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
