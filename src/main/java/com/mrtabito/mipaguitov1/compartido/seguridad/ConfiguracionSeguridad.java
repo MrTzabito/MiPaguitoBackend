@@ -3,6 +3,7 @@ package com.mrtabito.mipaguitov1.compartido.seguridad;
 import com.mrtabito.mipaguitov1.compartido.errores.ErrorNegocio;
 import com.mrtabito.mipaguitov1.compartido.errores.RespuestaError;
 import com.mrtabito.mipaguitov1.negocios.aplicacion.AccesoNegocioService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +31,7 @@ import java.util.List;
 public class ConfiguracionSeguridad {
 
     @Bean
-    SecurityFilterChain cadenaSeguridad(HttpSecurity http, JwtService jwt, AccesoNegocioService acceso, CorsConfigurationSource corsConfigurationSource)
+    SecurityFilterChain cadenaSeguridad(HttpSecurity http, JwtService jwt, AccesoNegocioService acceso, @Qualifier("fuentesCors") CorsConfigurationSource corsConfigurationSource)
             throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
