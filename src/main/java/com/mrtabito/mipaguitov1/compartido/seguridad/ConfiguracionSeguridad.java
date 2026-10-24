@@ -63,9 +63,10 @@ public class ConfiguracionSeguridad {
     }
 
     @Bean
-    CorsConfigurationSource fuentesCors(@Value("${mipaguito.cors.origenes}") List<String> origenes) {
+    CorsConfigurationSource fuentesCors(@Value("${mipaguito.cors.origenes}") String origenes) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(origenes);
+        var origenesList = List.of(origenes.split(","));
+        config.setAllowedOrigins(origenesList);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         // La cookie del refresh necesita credenciales
