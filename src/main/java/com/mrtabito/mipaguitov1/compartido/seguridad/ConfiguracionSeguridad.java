@@ -30,11 +30,11 @@ import java.util.List;
 public class ConfiguracionSeguridad {
 
     @Bean
-    SecurityFilterChain cadenaSeguridad(HttpSecurity http, JwtService jwt, AccesoNegocioService acceso)
+    SecurityFilterChain cadenaSeguridad(HttpSecurity http, JwtService jwt, AccesoNegocioService acceso, CorsConfigurationSource corsConfigurationSource)
             throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-                .cors(Customizer.withDefaults())
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login", "/auth/refresh").permitAll()
