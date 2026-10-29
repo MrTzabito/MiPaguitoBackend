@@ -76,11 +76,12 @@ public class PagoService {
             return porDefecto;
         }
         try {
+            valor = valor.trim();
             if (valor.contains("T")) {
                 return Instant.parse(valor);
             }
             return FechasLima.inicioDelDia(LocalDate.parse(valor), reloj);
-        } catch (RuntimeException error) {
+        } catch (Exception error) {
             throw new ErrorNegocio(HttpStatus.UNPROCESSABLE_ENTITY, "La fecha \"" + valor + "\" no es válida.");
         }
     }
@@ -90,12 +91,13 @@ public class PagoService {
         if (valor == null || valor.isBlank()) {
             return Instant.parse("9999-12-31T00:00:00Z");
         }
-        if (valor.contains("T")) {
-            return inicio(valor, null);
-        }
         try {
+            valor = valor.trim();
+            if (valor.contains("T")) {
+                return Instant.parse(valor);
+            }
             return FechasLima.inicioDelDia(LocalDate.parse(valor).plusDays(1), reloj);
-        } catch (RuntimeException error) {
+        } catch (Exception error) {
             throw new ErrorNegocio(HttpStatus.UNPROCESSABLE_ENTITY, "La fecha \"" + valor + "\" no es válida.");
         }
     }
