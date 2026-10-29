@@ -66,7 +66,7 @@ public class TrabajadoresController {
         return trabajadores.cambiarEstado(titular, id, solicitud.activo());
     }
 
-    @PostMapping("/{id}/contrasena")
+    @PatchMapping("/{id}/contrasena")
     @Operation(summary = "Cambiar contraseña de un trabajador")
     public ResponseEntity<Void> cambiarContrasena(@AuthenticationPrincipal UsuarioActual titular, @PathVariable Long id,
                                                   @Valid @RequestBody CambiarContrasenaRequest solicitud) {
