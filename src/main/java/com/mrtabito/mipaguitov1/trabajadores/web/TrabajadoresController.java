@@ -4,6 +4,7 @@ import com.mrtabito.mipaguitov1.compartido.seguridad.UsuarioActual;
 import com.mrtabito.mipaguitov1.compartido.web.CambioActivoRequest;
 import com.mrtabito.mipaguitov1.trabajadores.aplicacion.TrabajadorService;
 import com.mrtabito.mipaguitov1.trabajadores.web.TrabajadoresDtos.CrearTrabajadorRequest;
+import com.mrtabito.mipaguitov1.trabajadores.web.TrabajadoresDtos.CambiarContrasenaRequest;
 import com.mrtabito.mipaguitov1.trabajadores.web.TrabajadoresDtos.EditarTrabajadorRequest;
 import com.mrtabito.mipaguitov1.trabajadores.web.TrabajadoresDtos.ListaTrabajadoresResponse;
 import com.mrtabito.mipaguitov1.trabajadores.web.TrabajadoresDtos.TrabajadorResponse;
@@ -63,5 +64,13 @@ public class TrabajadoresController {
     public TrabajadorResponse cambiarEstado(@AuthenticationPrincipal UsuarioActual titular, @PathVariable Long id,
                                             @Valid @RequestBody CambioActivoRequest solicitud) {
         return trabajadores.cambiarEstado(titular, id, solicitud.activo());
+    }
+
+    @PostMapping("/{id}/contrasena")
+    @Operation(summary = "Cambiar contraseña de un trabajador")
+    public ResponseEntity<Void> cambiarContrasena(@AuthenticationPrincipal UsuarioActual titular, @PathVariable Long id,
+                                                  @Valid @RequestBody CambiarContrasenaRequest solicitud) {
+        trabajadores.cambiarContrasena(titular, id, solicitud.contrasena());
+        return ResponseEntity.noContent().build();
     }
 }

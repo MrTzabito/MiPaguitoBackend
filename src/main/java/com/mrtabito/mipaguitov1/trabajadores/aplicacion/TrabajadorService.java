@@ -102,6 +102,13 @@ public class TrabajadorService {
         return respuesta(trabajador);
     }
 
+    @Transactional
+    public void cambiarContrasena(UsuarioActual titular, Long id, String nuevaContrasena) {
+        Usuario trabajador = buscar(titular, id);
+        trabajador.setContrasenaHash(codificador.encode(nuevaContrasena));
+        refreshTokens.revocarDeUsuario(trabajador.getId(), Instant.now(reloj));
+    }
+
     private void verificarCupo(Long negocioId, Plan plan) {
         long activos = usuarios.countByNegocioIdAndRolAndActivoTrue(negocioId, Rol.trabajador);
         if (activos >= plan.getMaxTrabajadores()) {
